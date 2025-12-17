@@ -101,7 +101,6 @@ class SimpleScraper:
             teams_data.append(team_dict)
         
         return teams_data
-    
 
 # Test the scraper
 scraper = SimpleScraper()
@@ -125,7 +124,31 @@ if teams:
         headers = teams[0].keys()
         writer = csv.DictWriter(f, fieldnames=headers)
         # write headers
-        writer.writerheader()
+        writer.writeheader()
         #write all teams
         writer.writerows(teams)
-   
+
+
+"""
+# Test to find match list table
+scraper = SimpleScraper()
+soup = scraper.fetch_page("https://gol.gg/tournament/tournament-matchlist/LPL%202025%20Split%201/")
+
+if soup:
+    # Find all tables
+    tables = soup.find_all('table')
+    print(f"Found {len(tables)} tables\n")
+
+    # look at each table to find match list
+    for i, table in enumerate(tables):
+        rows = table.find_all('tr')
+        print(f"--- Table {i} ---")
+        print(f"Has {len(rows)} rows")
+
+        #print first row to idenity the table
+        if len(rows) > 0:
+            first_row = rows[0].get_text().strip()[:150] #first 150 chars
+            print(f"First row: {first_row}\n")
+       
+"""
+
